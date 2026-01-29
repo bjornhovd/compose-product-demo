@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Admin Login</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 520px; }
+      .card { border: 1px solid #ddd; padding: 1rem; border-radius: 10px; }
+      input { width: 100%; padding: .5rem; margin: .25rem 0 .75rem 0; }
+      button { padding: .5rem .8rem; cursor: pointer; }
+      .err { color: #b00020; }
+      a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <h1>Admin Login</h1>
+    <p><a href="/">← Back to shop</a></p>
+
+    <div class="card">
+      {% if error %}
+        <p class="err">{{ error }}</p>
+      {% endif %}
+      <form method="post" action="/admin/login">
+        <input type="hidden" name="next" value="{{ next }}" />
+
+        <label>Username</label>
+        <input name="username" placeholder="admin" required />
+
+        <label>Password</label>
+        <input name="password" type="password" placeholder="adminpw" required />
+
+        <button type="submit">Sign in</button>
+      </form>
+
+      <p style="margin-top: .75rem; color:#666;">
+        Demo creds: <code>admin</code> / <code>adminpw</code>
+      </p>
+    </div>
+  </body>
+</html>
